@@ -18,7 +18,7 @@ export const siteMetadata = {
     name: 'Mohammed Abdalla',
     email: 'moha.gora.app123@gmail.com',
     phone: '',
-    location: 'Egypt',
+    location: 'Saudi Arabia',
   },
 
   // Social profiles
@@ -59,7 +59,7 @@ export const siteMetadata = {
   contact: {
     email: 'moha.gora.app123@gmail.com',
     phone: '',
-    location: 'Egypt',
+    location: 'Saudi Arabia',
   },
 
   // Organization
