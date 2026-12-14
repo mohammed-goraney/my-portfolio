@@ -33,7 +33,6 @@ export const NetworkTopologyDiagram: React.FC = () => {
     { from: 'dist1', to: 'access2' },
     { from: 'dist2', to: 'access1' },
     { from: 'dist2', to: 'access2' },
-    { from: 'access1', to: 'access2' },
   ]
 
   return (

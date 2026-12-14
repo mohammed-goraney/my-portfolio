@@ -413,24 +413,24 @@ export const en: Dictionary = {
   enterpriseShortDesc:
     'Designed and implemented a three-tier enterprise campus network with OSPF routing, VLAN segmentation, inter-VLAN routing, and HSRP gateway redundancy.',
   enterpriseFullDesc:
-    'An enterprise network simulation based on CCNP ENCOR design principles. The lab applies Cisco best practices across Core, Distribution, and Access layers to explore availability, VLAN isolation, and scalable dynamic routing.',
+    'A hands-on Cisco IOS lab based on CCNP ENCOR design principles. It uses Core, Distribution, and Access layers, OSPF Area 0, inter-VLAN routing on the Distribution layer, and separate Layer 2 access switches with redundant uplinks to both Distribution switches.',
   enterpriseChallenge:
     'Designing a network that eliminates single points of failure while maintaining efficient traffic routing and ease of management.',
   enterpriseApproach:
-    'Implemented a hierarchical model with EtherChannel for link aggregation, HSRP for gateway redundancy, and OSPF for dynamic routing across the core and distribution layers.',
+    'Implemented the hierarchical model with LACP EtherChannel on the backbone, HSRP on Distribution SVIs, OSPF Area 0 for Layer 3 routing, and 802.1Q trunks from ACCESS1 and ACCESS2 to both Distribution switches.',
   enterpriseApproachMethod: 'Hierarchical Network Model · Redundancy & HA',
   enterpriseResult1Title: 'High Availability',
-  enterpriseResult1Desc: 'HSRP & redundant links designed to improve gateway availability',
+  enterpriseResult1Desc: 'HSRP gateway redundancy, LACP EtherChannel, and dual uplinks from each access switch',
   enterpriseResult2Title: 'Network Security',
-  enterpriseResult2Desc: 'VLAN isolation & Port Security implemented',
+  enterpriseResult2Desc: 'VLAN isolation, Port Security, PortFast, BPDU Guard, and unused-port shutdown',
   enterpriseResult3Title: 'Dynamic Routing',
-  enterpriseResult3Desc: 'OSPF for automatic failover and scalability',
+  enterpriseResult3Desc: 'OSPF Area 0 for routed campus connectivity and convergence',
   enterpriseLesson1: 'Designing fault-tolerant hierarchical networks using Cisco best practices',
   enterpriseLesson2: 'Configuring Inter-VLAN routing and HSRP for gateway redundancy',
-  enterpriseLesson3: 'Implementing security features like DHCP Snooping and Port Security',
+  enterpriseLesson3: 'Applying Port Security, PortFast, BPDU Guard, SSH management, and unused-port shutdown',
   enterpriseDecision1: 'Goraney Technologies corporate structure (HR, Finance, IT, Sales) segmentation',
   enterpriseDecision2: 'EtherChannel between Core switches to maximize backbone bandwidth',
-  enterpriseDecision3: 'NAT/PAT on the Edge router for secure internet egress',
+  enterpriseDecision3: 'Keeping access switches Layer 2 and using management VLAN 99 with SSH access',
   enterpriseDuration: 'CCNP ENCOR Hands-on Lab',
   enterpriseMicroLabel: 'CCNP ENCOR · Enterprise Lab',
 
@@ -641,24 +641,24 @@ export const ar: Dictionary = {
   enterpriseShortDesc:
     'تصميم وتنفيذ شبكة حرم مؤسسية من ثلاث طبقات باستخدام توجيه OSPF وتقسيم VLAN والتوجيه بين الشبكات وتكرارية بوابة HSRP.',
   enterpriseFullDesc:
-    'محاكاة لشبكة مؤسسية مبنية على مبادئ تصميم CCNP ENCOR. يطبق المعمل أفضل ممارسات Cisco عبر طبقات Core وDistribution وAccess لاستكشاف التوافر وعزل VLAN والتوجيه الديناميكي القابل للتوسع.',
+    'معمل عملي على Cisco IOS مبني على مبادئ تصميم CCNP ENCOR. يستخدم طبقات Core وDistribution وAccess، وتوجيه OSPF داخل Area 0، والتوجيه بين الشبكات على طبقة Distribution، مع سويتشات Access منفصلة من الطبقة الثانية وروابط مزدوجة إلى سويتشات Distribution.',
   enterpriseChallenge:
     'تصميم شبكة تقضي على نقاط الفشل الفردية مع الحفاظ على كفاءة توجيه حركة المرور وسهولة الإدارة.',
   enterpriseApproach:
-    'تنفيذ نموذج هرمي مع EtherChannel لدمج الروابط، وHSRP لتكرارية البوابة، وOSPF للتوجيه الديناميكي عبر طبقتي Core وDistribution.',
+    'تنفيذ النموذج الهرمي باستخدام LACP EtherChannel في العمود الفقري، وHSRP على SVIs في طبقة Distribution، وOSPF Area 0 للتوجيه، و802.1Q trunks من ACCESS1 وACCESS2 إلى سويتشي Distribution.',
   enterpriseApproachMethod: 'النموذج الهرمي للشبكة · التكرارية والتوافر العالي',
   enterpriseResult1Title: 'توافر عالي',
-  enterpriseResult1Desc: 'روابط HSRP ومزدوجة مصممة لتحسين توافر البوابة',
+  enterpriseResult1Desc: 'تكرارية بوابة HSRP وLACP EtherChannel وروابط مزدوجة من كل Access switch',
   enterpriseResult2Title: 'أمن الشبكة',
-  enterpriseResult2Desc: 'تنفيذ عزل VLAN وأمن المنافذ (Port Security)',
+  enterpriseResult2Desc: 'عزل VLAN وPort Security وPortFast وBPDU Guard وإيقاف المنافذ غير المستخدمة',
   enterpriseResult3Title: 'توجيه ديناميكي',
-  enterpriseResult3Desc: 'استخدام OSPF للفشل التلقائي وقابلية التوسع',
+  enterpriseResult3Desc: 'استخدام OSPF داخل Area 0 للربط والتقارب داخل الحرم',
   enterpriseLesson1: 'تصميم شبكات هرمية مقاومة للأعطال باستخدام أفضل ممارسات Cisco',
   enterpriseLesson2: 'تكوين توجيه Inter-VLAN وHSRP لتكرارية بوابة الخروج',
-  enterpriseLesson3: 'تنفيذ ميزات الأمان مثل DHCP Snooping وأمن المنافذ',
+  enterpriseLesson3: 'تطبيق Port Security وPortFast وBPDU Guard وإدارة SSH وإيقاف المنافذ غير المستخدمة',
   enterpriseDecision1: 'تقسيم هيكل شركة Goraney Technologies (الموارد البشرية، المالية، التقنية، المبيعات)',
   enterpriseDecision2: 'تفعيل EtherChannel بين سويتشات Core لزيادة عرض النطاق الترددي للعمود الفقري',
-  enterpriseDecision3: 'إعداد NAT/PAT على راوتر Edge للخروج الآمن للإنترنت',
+  enterpriseDecision3: 'الإبقاء على Access switches كطبقة ثانية واستخدام Management VLAN 99 مع SSH',
   enterpriseDuration: 'معمل CCNP ENCOR عملي',
   enterpriseMicroLabel: 'CCNP ENCOR · معمل مؤسسات',
 

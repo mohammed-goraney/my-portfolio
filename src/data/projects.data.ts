@@ -10,9 +10,9 @@ export const enterpriseNetworkDesign: Project = {
   id: 'enterprise-network-design',
   title: 'Enterprise Campus Network — CCNP ENCOR Lab',
   shortDescription:
-    'Full-scale enterprise network for "Goraney Technologies" featuring a 3-tier hierarchical design, OSPF dynamic routing, and HSRP redundancy.',
+    'Three-tier enterprise campus lab for "Goraney Technologies" with OSPF routing, VLAN segmentation, HSRP gateway redundancy, and dual access uplinks.',
   fullDescription:
-    'An enterprise network simulation based on CCNP ENCOR design principles. The lab applies Cisco best practices across Core, Distribution, and Access layers to explore availability, VLAN isolation, and scalable dynamic routing.',
+    'A hands-on Cisco IOS lab based on CCNP ENCOR design principles. The configuration uses Core, Distribution, and Access layers, OSPF Area 0, inter-VLAN routing on the Distribution layer, and separate Layer 2 access switches with redundant uplinks to both Distribution switches.',
 
   challenge: {
     description:
@@ -22,49 +22,52 @@ export const enterpriseNetworkDesign: Project = {
 
   approach: {
     description:
-      'Implemented a hierarchical model with EtherChannel for link aggregation, HSRP for gateway redundancy, and OSPF for dynamic routing across the core and distribution layers.',
+      'Implemented the hierarchical model with LACP EtherChannel on the backbone, HSRP on Distribution SVIs, OSPF Area 0 for Layer 3 routing, and 802.1Q trunks from ACCESS1 and ACCESS2 to both Distribution switches.',
     methodology: 'Hierarchical Network Model · Redundancy & HA',
   },
 
   architecture:
-    'ISP → EDGE Router (NAT/PAT) → Dual L3 CORE Switches (EtherChannel) → Dual L3 DIST Switches (HSRP/VLAN Routing) → L2 ACCESS Switches (Port Security)',
+    'ISP → EDGE Router → Dual L3 CORE Switches (LACP EtherChannel) → DIST1 / DIST2 (HSRP + Inter-VLAN Routing) → ACCESS1 / ACCESS2 (L2, dual 802.1Q uplinks)',
 
   technologies: [
     {
       category: 'Networking',
       technologies: [
         { name: 'Cisco IOS', category: 'Networking' },
-        { name: 'EtherChannel', category: 'Networking' },
+        { name: 'EtherChannel / LACP', category: 'Networking' },
         { name: 'HSRP', category: 'Networking' },
+        { name: '802.1Q Trunking', category: 'Networking' },
       ],
     },
     {
       category: 'Routing',
       technologies: [
         { name: 'OSPF', category: 'Routing' },
-        { name: 'BGP (Edge)', category: 'Routing' },
+        { name: 'OSPF Area 0', category: 'Routing' },
       ],
     },
     {
       category: 'Switching',
       technologies: [
         { name: 'VLANs', category: 'Switching' },
-        { name: 'STP / RSTP', category: 'Switching' },
+        { name: 'Rapid PVST+', category: 'Switching' },
+        { name: 'Port Security', category: 'Switching' },
+        { name: 'PortFast / BPDU Guard', category: 'Switching' },
       ],
     },
   ],
 
   results: [
-    { title: 'High Availability', description: 'HSRP & redundant links designed to improve gateway availability', impact: 'HA Design' },
-    { title: 'Network Security', description: 'VLAN isolation & Port Security implemented', impact: 'Secure Access' },
-    { title: 'Dynamic Routing', description: 'OSPF for automatic failover and scalability', impact: 'Rapid Convergence' },
+    { title: 'High Availability', description: 'HSRP gateway redundancy, LACP EtherChannel, and dual uplinks from each access switch', impact: 'HA Design' },
+    { title: 'Secure Access', description: 'VLAN isolation, Port Security, PortFast, BPDU Guard, and unused-port shutdown', impact: 'Secure Access' },
+    { title: 'Dynamic Routing', description: 'OSPF Area 0 for routed campus connectivity and convergence', impact: 'Rapid Convergence' },
   ],
 
   metrics: {
     custom: {
-      vlanCount: '7 Segmented VLANs',
-      redundancy: 'HSRP & EtherChannel',
-      routing: 'OSPF Multi-Area',
+      vlanCount: '7 Allowed VLANs + native VLAN 999',
+      redundancy: 'HSRP, LACP & dual uplinks',
+      routing: 'OSPF Area 0',
     },
   },
 
@@ -73,8 +76,8 @@ export const enterpriseNetworkDesign: Project = {
   image: {
     url: '/images/projects/enterprise-network.webp',
     alt: 'Enterprise Hierarchical Network Design topology',
-    width: 1200,
-    height: 186,
+    width: 3120,
+    height: 532,
     blur: 'UeJ-|,ofyYof_3t8x]aK00of',
   },
 
@@ -90,12 +93,13 @@ export const enterpriseNetworkDesign: Project = {
     lessonsLearned: [
       'Designing fault-tolerant hierarchical networks using Cisco best practices',
       'Configuring Inter-VLAN routing and HSRP for gateway redundancy',
-      'Implementing security features like DHCP Snooping and Port Security',
+      'Mapping Users, HR, Finance, IT, Sales, and Servers across VLANs 10, 20, 30, 40, 50, and 60 with management VLAN 99 and native VLAN 999',
+      'Applying access-layer controls: Port Security, PortFast, BPDU Guard, SSH management, and shutdown of unused ports',
     ],
     keyDecisions: [
       'Goraney Technologies corporate structure (HR, Finance, IT, Sales) segmentation',
       'EtherChannel between Core switches to maximize backbone bandwidth',
-      'NAT/PAT on the Edge router for secure internet egress',
+      'Keeping access switches Layer 2 and using separate management VLAN 99 with SSH access',
     ],
     duration: 'CCNP ENCOR Hands-on Lab',
   },
