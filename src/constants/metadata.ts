@@ -9,8 +9,7 @@ export const siteMetadata = {
   description:
     'Mohammed Abdalla — IT Support and NOC practitioner building hands-on labs in network troubleshooting, Linux, enterprise networking, and Docker.',
   siteName: 'Mohammed Abdalla — Portfolio',
-  // Replace with the final Vercel/custom-domain URL once the deployment URL is confirmed.
-  url: 'https://github.com/mohammed-goraney/my-portfolio',
+  url: 'https://my-portfolio-jet-gamma-57.vercel.app',
   locale: 'en_US',
 
   // Author

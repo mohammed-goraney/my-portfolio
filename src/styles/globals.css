@@ -1,117 +1,136 @@
-/* Premium Portfolio — global styles */
+/* Portfolio — light theme, global styles */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --bg: #f6f5f2;
+  --ink: #111111;
+  --muted: #55524d;
+  --soft: #8a8780;
+  --faint: #a9a59e;
+  --line: #e4e2dd;
+  --card: #ffffff;
+  --up: #1f9d55;
+  --down: #d1453b;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 84px;
 }
 
 body {
-  background-color: #1A1918;
-  color: #F5F2ED;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter Tight', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
+html[dir='rtl'] body {
+  font-family: 'IBM Plex Sans Arabic', 'Inter Tight', system-ui, sans-serif;
+}
+
 ::selection {
-  background: #D4A574;
-  color: #1A1918;
+  background: var(--ink);
+  color: var(--bg);
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #1A1918;
-}
-::-webkit-scrollbar-thumb {
-  background: #403C38;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #D4A574;
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
 }
 
-/* ================= Typography ================= */
-.font-display {
-  font-family: 'Playfair Display', Georgia, serif;
-}
-.font-mono-tech {
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
-/* ================= Word / Letter reveal helpers ================= */
-.reveal-word {
+/* ---------- Letter roll (links and buttons) ---------- */
+.roll-mask {
   display: inline-block;
+  height: 1.3em;
+  line-height: 1.3em;
   overflow: hidden;
-  vertical-align: top;
+  vertical-align: bottom;
 }
-.reveal-word-inner {
+.roll-inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.roll:hover .roll-inner,
+.roll:focus-visible .roll-inner {
+  transform: translateY(-50%);
+}
+
+/* ---------- Headline word roll ---------- */
+@keyframes word-roll {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em) rotateX(-70deg);
+  }
+}
+.word {
   display: inline-block;
-  will-change: transform;
+  animation: word-roll 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-/* ================= Marquee ================= */
-@keyframes marquee-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+/* ---------- Status dot ---------- */
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 rgba(31, 157, 85, 0.45); }
+  100% { box-shadow: 0 0 0 10px rgba(31, 157, 85, 0); }
 }
-.animate-marquee {
-  animation: marquee-scroll 28s linear infinite;
-}
-
-/* ================= Terminal blink ================= */
-@keyframes blink-caret {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-.animate-blink {
-  animation: blink-caret 1s step-end infinite;
+.ping {
+  animation: ping 1.6s ease-out infinite;
 }
 
-/* ================= Grid / pixel texture ================= */
-.bg-noise-grid {
-  background-image:
-    linear-gradient(rgba(212, 165, 116, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(212, 165, 116, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
+/* ---------- Data running along a wire ---------- */
+@keyframes dash {
+  to { stroke-dashoffset: -24; }
+}
+.live {
+  animation: dash 1s linear infinite;
 }
 
-/* ================= Glow utilities ================= */
-.text-glow {
-  text-shadow: 0 0 24px rgba(212, 165, 116, 0.35);
-}
-.box-glow-gold {
-  box-shadow: 0 0 40px rgba(212, 165, 116, 0.15), inset 0 1px 0 rgba(212, 165, 116, 0.2);
-}
-
-/* ================= Floating ================= */
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
-}
-.animate-float-slow {
-  animation: float-slow 7s ease-in-out infinite;
+/* ---------- Tool dial ---------- */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes unspin { to { transform: rotate(-360deg); } }
+.dial { animation: spin 60s linear infinite; }
+.dial-chip { animation: unspin 60s linear infinite; }
+.dial-wrap:hover .dial,
+.dial-wrap:hover .dial-chip,
+.dial-wrap:focus-within .dial,
+.dial-wrap:focus-within .dial-chip {
+  animation-play-state: paused;
 }
 
-/* ================= Reduced motion ================= */
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+.ease {
+  transition: all 0.35s ease;
+}
+
+@media (max-width: 820px) {
+  .wires { display: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-marquee, .animate-float-slow, .animate-blink { animation: none; }
-  [style*="animation"] { animation: none !important; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  .word, .ping, .live, .dial, .dial-chip { animation: none; }
+  .roll-inner, .ease { transition: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }

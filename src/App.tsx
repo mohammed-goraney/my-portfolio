@@ -1,71 +1,26 @@
-import { useEffect } from 'react'
-import { Hero, Journey, Courses, Projects, Skills, SocialProof, Contact, PixelStatement } from '@components/sections'
-import { Navigation, type NavigationLink } from '@shared/Navigation'
-import { Footer } from '@shared/Footer'
-import { ScrollIndicator } from '@shared/ScrollIndicator'
-import { TechMarquee } from '@shared/TechMarquee'
-import { navigationLinks } from '@constants/navigation'
-import { I18nProvider, useI18n } from '@i18n'
-import { heroData } from '@data/hero.data'
+import { I18nProvider } from '@i18n'
+import { Nav } from './components/v2/Nav'
+import { Hero } from './components/v2/Hero'
+import { SkillsMap } from './components/v2/SkillsMap'
+import { Toolkit } from './components/v2/Toolkit'
+import { Labs } from './components/v2/Labs'
+import { Journey } from './components/v2/Journey'
+import { Contact } from './components/v2/Contact'
 
 export default function App() {
   return (
     <I18nProvider>
-      <AppShell />
+      <div className="min-h-screen bg-[#f6f5f2] text-[#111]">
+        <Nav />
+        <main>
+          <Hero />
+          <SkillsMap />
+          <Labs />
+          <Toolkit />
+          <Journey />
+          <Contact />
+        </main>
+      </div>
     </I18nProvider>
-  )
-}
-
-function AppShell() {
-  const { t } = useI18n()
-
-  const handlePrimaryCtaClick = () => {
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
-  }
-
-  const handleSecondaryCtaClick = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
-  }
-
-  // Keep document title & meta in sync with real identity
-  useEffect(() => {
-    document.title = `${heroData.name} — ${heroData.title} | Portfolio`
-    const meta = document.querySelector('meta[name="description"]')
-    if (meta) {
-      meta.setAttribute(
-        'content',
-        `${heroData.valueProposition} ${heroData.supportingText}`
-      )
-    }
-  }, [])
-
-  return (
-    <div className="bg-background text-text-primary min-h-screen">
-      <Navigation links={navigationLinks as NavigationLink[]} sticky brand="M.A" />
-
-      <main>
-        <Hero
-          onPrimaryCtaClick={handlePrimaryCtaClick}
-          onSecondaryCtaClick={handleSecondaryCtaClick}
-        />
-
-        <TechMarquee />
-
-        <PixelStatement />
-
-        <Journey />
-        <SocialProof />
-        <Courses />
-        <Projects />
-        <Skills />
-        <Contact />
-      </main>
-
-      <ScrollIndicator showProgress animated />
-
-      <Footer
-        copyrightText={`© ${new Date().getFullYear()} ${heroData.name}. ${t.footerRights}`}
-      />
-    </div>
   )
 }

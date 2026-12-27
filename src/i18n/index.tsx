@@ -335,14 +335,14 @@ export const en: Dictionary = {
   closeLightbox: 'Close certificate viewer',
   scrollToTop: 'Scroll to top',
 
-  heroEyebrow: 'IT Support · NOC · Network Operations',
-  heroRole: 'IT Support · NOC · Network Operations',
+  heroEyebrow: 'Network Engineer · Building toward DevOps & Cloud',
+  heroRole: 'Network Engineer → DevOps & Cloud',
   heroValueProposition:
-    'Supporting reliable IT and network operations through hands-on practice in troubleshooting, Cisco IOS, Linux, Docker, and enterprise networking.',
+    "I build networks that stay up. Now I'm learning to automate them.",
   heroSupportingText:
-    'Completed CCNA/CCNP-aligned networking training and Azure AZ-104-focused learning, with hands-on practice in Linux administration, network automation, containerization, and DevOps.',
+    'I design enterprise networks in the lab, from VLANs and OSPF to gateway redundancy, and I run multi-container apps with Docker. 7 hands-on training certificates from Networkat, each backed by labs I built.',
   heroTargetRoles:
-    'Open to junior and entry-level roles in IT Support, NOC Operations, Network Support, Cloud Support, and Linux Administration.',
+    'Open to junior Network, NOC and Cloud Support roles in Saudi Arabia.',
 
   pixelLine1: 'Networks that hold.',
   pixelLine2: 'Pipelines that run.',
@@ -483,7 +483,7 @@ export const ar: Dictionary = {
   heroVerified: 'ممارسة عملية',
   heroAvailable: 'متاح للفرص الوظيفية',
   heroTargetRoles:
-    'منفتح على وظائف المبتدئين في دعم تقنية المعلومات وعمليات NOC ودعم الشبكات والدعم السحابي وإدارة Linux.',
+    'متاح للوظائف المبتدئة في الشبكات ومراكز عمليات الشبكات (NOC) والدعم السحابي في المملكة العربية السعودية.',
   heroScroll: 'مرر للأسفل',
 
   pixelStatementEyebrow: 'بيان المهندس',
@@ -565,12 +565,12 @@ export const ar: Dictionary = {
   closeLightbox: 'إغلاق عارض الشهادة',
   scrollToTop: 'العودة للأعلى',
 
-  heroEyebrow: 'دعم تقنية المعلومات · NOC · عمليات الشبكات',
-  heroRole: 'دعم تقنية المعلومات · NOC · عمليات الشبكات',
+  heroEyebrow: 'مهندس شبكات · في طريقي إلى DevOps والسحابة',
+  heroRole: 'مهندس شبكات ← DevOps والسحابة',
   heroValueProposition:
-    'دعم عمليات تقنية المعلومات والشبكات من خلال ممارسة عملية في استكشاف الأخطاء وCisco IOS ولينكس وDocker وشبكات المؤسسات.',
+    'أبني شبكات لا تتوقف، وأتعلم الآن كيف أؤتمتها.',
   heroSupportingText:
-    'أكملت تدريبًا متخصصًا متوافقًا مع CCNA وCCNP وتعلمًا يركز على Azure AZ-104، مع ممارسة عملية في إدارة Linux وأتمتة الشبكات والحاويات وDevOps.',
+    'أصمم شبكات مؤسسات في بيئة لاب، من VLANs وOSPF إلى تكرار البوابات (HSRP)، وأشغّل تطبيقات متعددة الحاويات بـ Docker. 7 شهادات تدريب عملي من Networkat، طبّقت كل واحدة منها بلابات بنيتها بنفسي.',
 
   pixelLine1: 'شبكات تصمد.',
   pixelLine2: 'مسارات عمل تعمل.',
