@@ -112,7 +112,7 @@ const en: SiteCopy = {
     kicker: 'TOOLKIT',
     title: 'My toolkit,',
     sub: 'from the rack to the container.',
-    hint: 'Tap a tool on the dial to see what I did with it.',
+    hint: 'Tap a tool to see what I did with it.',
     count: '9',
     countSub: 'tools. Each with a lab.',
     list: [

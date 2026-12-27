@@ -29,7 +29,7 @@ function CampusLab() {
 
   return (
     <article className="flex flex-col gap-3.5 rounded-3xl border border-[#e4e2dd] bg-white p-6">
-      <span className="mono text-[11px] text-[#8a8780]">{c.kicker}</span>
+      <span className="mono text-[11px] text-[#6b6862]">{c.kicker}</span>
       <h3 className="m-0 text-2xl font-bold tracking-[-0.02em]">{c.name}</h3>
       <div dir="ltr" role="img" aria-label={down ? c.ariaFailed : c.ariaOk} className="relative h-[250px] rounded-2xl border border-[#eeece8] bg-[#faf9f7]">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 h-full w-full">
@@ -55,7 +55,7 @@ function CampusLab() {
           return (
             <span
               key={n}
-              className={`mono ease absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg border px-2 py-1 text-[11px] ${
+              className={`mono ease absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg border px-2 py-1 text-xs ${
                 dead ? 'border-[#d1453b] bg-[#fdecea] text-[#b3261e]' : act ? 'border-[#111] bg-[#111] text-white' : 'border-[#dddad4] bg-white text-[#111]'
               }`}
               style={{ left: `${POS[n][0]}%`, top: `${POS[n][1]}%` }}
@@ -109,7 +109,7 @@ function VotingLab() {
 
   return (
     <article className="flex flex-col gap-3.5 rounded-3xl border border-[#e4e2dd] bg-white p-6">
-      <span className="mono text-[11px] text-[#8a8780]">{c.kicker}</span>
+      <span className="mono text-[11px] text-[#6b6862]">{c.kicker}</span>
       <h3 className="m-0 text-2xl font-bold tracking-[-0.02em]">{c.name}</h3>
       <div dir="ltr" className="rounded-2xl border border-[#eeece8] bg-[#faf9f7] px-[18px] pb-[22px] pt-9">
         <div className="relative mx-[6%] h-0.5 bg-[#dddad4]">
@@ -118,14 +118,14 @@ function VotingLab() {
             style={{ left: `${busy ? stage * 25 : 0}%`, opacity: busy ? 1 : 0.25 }}
           />
         </div>
-        <div className="mono mt-4 grid grid-cols-5 text-center text-[11px]">
+        <div className="mono mt-4 grid grid-cols-5 text-center text-[11px] sm:text-xs">
           {SERVICES.map((s, i) => (
             <span key={s} className={`rounded-lg py-1.5 transition-colors ${stage === i ? 'bg-[#111] text-white' : 'text-[#55524d]'}`}>{s}</span>
           ))}
         </div>
         <div className="mt-5 flex justify-center gap-7 text-center" aria-live="polite">
-          <span><span className="block text-[34px] font-extrabold tracking-[-0.03em]">{votes.a}</span><span className="text-xs text-[#8a8780]">{c.a}</span></span>
-          <span><span className="block text-[34px] font-extrabold tracking-[-0.03em]">{votes.b}</span><span className="text-xs text-[#8a8780]">{c.b}</span></span>
+          <span><span className="block text-[34px] font-extrabold tracking-[-0.03em]">{votes.a}</span><span className="text-xs text-[#6b6862]">{c.a}</span></span>
+          <span><span className="block text-[34px] font-extrabold tracking-[-0.03em]">{votes.b}</span><span className="text-xs text-[#6b6862]">{c.b}</span></span>
         </div>
       </div>
       <div className="flex flex-wrap gap-2.5">

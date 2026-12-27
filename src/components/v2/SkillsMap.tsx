@@ -16,7 +16,7 @@ export function SkillsMap() {
   return (
     <Reveal id="map" className="mx-auto max-w-[1180px] px-6 py-16">
       <SectionHead kicker={c.kicker} title={c.title} sub={c.sub} center />
-      <p className="mb-10 mt-3 text-center text-sm text-[#8a8780]">{c.hint}</p>
+      <p className="mb-10 mt-3 text-center text-sm text-[#6b6862]">{c.hint}</p>
 
       <div className="flex flex-wrap items-center rounded-3xl border border-[#e4e2dd] bg-white p-7">
         <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-2" role="group" aria-label={c.kicker}>
@@ -33,7 +33,7 @@ export function SkillsMap() {
                 }`}
               >
                 <span className="font-semibold">{cert.name}</span>
-                <span className={`mono text-[10px] ${on ? 'text-[#bdb9b2]' : 'text-[#8a8780]'}`}>{cert.area}</span>
+                <span className={`mono text-[10px] ${on ? 'text-[#bdb9b2]' : 'text-[#6b6862]'}`}>{cert.area}</span>
               </button>
             )
           })}
@@ -72,7 +72,7 @@ export function SkillsMap() {
         <div className="flex min-w-0 flex-[1_1_240px] flex-col gap-3.5">
           {copy.labsSide.map((l) => (
             <a key={l.name} href="#labs" className="rounded-2xl border border-[#e4e2dd] p-4 text-inherit no-underline transition-colors hover:border-[#111]">
-              <div className="mono text-[10px] text-[#8a8780]">{l.kicker}</div>
+              <div className="mono text-[10px] text-[#6b6862]">{l.kicker}</div>
               <div className="mt-1 text-[17px] font-bold">{l.name}</div>
               <div className="mt-1 text-[13px] text-[#55524d]">{l.meta}</div>
             </a>

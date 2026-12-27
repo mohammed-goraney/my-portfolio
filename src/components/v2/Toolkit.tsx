@@ -28,7 +28,23 @@ export function Toolkit() {
         </div>
       </div>
 
-      <div className="flex flex-[1_1_360px] justify-center">
+      <div className="flex w-full flex-wrap gap-2 sm:hidden">
+        {c.list.map((t, k) => (
+          <button
+            key={t.name}
+            type="button"
+            aria-pressed={k === i}
+            onClick={() => setI(k)}
+            className={`min-h-[44px] rounded-full border px-4 text-sm font-semibold transition-colors ${
+              k === i ? 'border-[#111] bg-[#111] text-white' : 'border-[#e4e2dd] bg-white text-[#111]'
+            }`}
+          >
+            {t.name}
+          </button>
+        ))}
+      </div>
+
+      <div className="hidden flex-[1_1_360px] justify-center sm:flex">
         <div className="dial-wrap relative aspect-square w-[380px] max-w-full" dir="ltr">
           <div className="dial absolute inset-[6%]" aria-hidden="true">
             {TICKS.map((t) => (

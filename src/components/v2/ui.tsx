@@ -66,11 +66,11 @@ export function SectionHead({ kicker, title, sub, center = false }: {
 }) {
   return (
     <div className={center ? 'text-center' : ''}>
-      <p className="mono mb-2 text-xs tracking-wide text-[#8a8780]">{kicker}</p>
+      <p className="mono mb-2 text-xs tracking-wide text-[#6b6862]">{kicker}</p>
       <h2 className="m-0 text-[clamp(30px,4vw,44px)] font-bold leading-[1.15] tracking-[-0.035em]">
         {title}
         <br />
-        <span className="text-[#a9a59e]">{sub}</span>
+        <span className="text-[#77736c]">{sub}</span>
       </h2>
     </div>
   )

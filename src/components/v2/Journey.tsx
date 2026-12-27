@@ -16,7 +16,7 @@ export function Journey() {
               s.done ? 'border border-[#e4e2dd] border-t-[3px] border-t-[#1f9d55] bg-white' : 'border border-dashed border-[#cfcbc4]'
             }`}
           >
-            <span className="mono text-[11px] text-[#8a8780]">{s.when}</span>
+            <span className="mono text-[11px] text-[#6b6862]">{s.when}</span>
             <span className="text-[17px] font-bold">{s.title}</span>
             <span className="text-[13px] leading-normal text-[#55524d]">{s.note}</span>
           </div>

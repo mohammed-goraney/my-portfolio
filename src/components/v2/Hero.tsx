@@ -17,15 +17,15 @@ export function Hero() {
   const move = (k: number, ky = k) => ({ transform: `translate(${(p.x * k).toFixed(1)}px, ${(p.y * ky).toFixed(1)}px)` })
 
   return (
-    <header id="top" className="mx-auto flex max-w-[1180px] flex-col items-center gap-5 px-6 pb-16 pt-6 text-center">
+    <header id="top" className="mx-auto flex max-w-[1180px] flex-col items-center gap-4 px-5 pb-14 pt-2 text-center sm:gap-5 sm:px-6 sm:pb-16 sm:pt-6">
       <div
         onMouseMove={onMove}
         onMouseLeave={() => setP({ x: 0, y: 0 })}
-        className="relative flex h-[clamp(340px,52vw,520px)] w-full max-w-[760px] items-end justify-center overflow-hidden"
+        className="relative flex h-[300px] w-full max-w-[760px] items-end justify-center overflow-hidden sm:h-[clamp(380px,52vw,520px)]"
       >
         <span
           aria-hidden="true"
-          className="ease absolute left-1/2 top-[4%] whitespace-nowrap text-[clamp(72px,15vw,170px)] font-extrabold leading-none tracking-[-0.06em] text-[#e2dfd9]"
+          className="ease absolute left-1/2 top-[4%] whitespace-nowrap text-[clamp(64px,15vw,170px)] font-extrabold leading-none tracking-[-0.06em] text-[#e2dfd9]"
           style={{ transform: `translate(calc(-50% + ${(-p.x * 18).toFixed(1)}px), ${(-p.y * 8).toFixed(1)}px)` }}
         >
           {c.word}
@@ -61,17 +61,17 @@ export function Hero() {
         ))}
       </div>
 
-      <h1 className="m-0 max-w-[900px] text-[clamp(38px,6.6vw,76px)] font-bold leading-[1.05] tracking-[-0.045em] [perspective:600px]">
+      <h1 className="m-0 max-w-[900px] text-[clamp(34px,6.6vw,76px)] font-bold leading-[1.05] tracking-[-0.045em] [perspective:600px]">
         {c.line1.map((w, i) => (
           <React.Fragment key={i}>
             <span className="word" style={{ animationDelay: `${0.05 + i * 0.07}s` }}>{w}</span>{' '}
           </React.Fragment>
         ))}
         <br />
-        <span className="word text-[#a9a59e]" style={{ animationDelay: '0.55s' }}>{c.line2}</span>
+        <span className="word text-[#77736c]" style={{ animationDelay: '0.55s' }}>{c.line2}</span>
       </h1>
 
-      <p className="m-0 max-w-[620px] text-[17px] leading-relaxed text-[#55524d]">{c.body}</p>
+      <p className="m-0 max-w-[620px] text-base leading-relaxed text-[#55524d] sm:text-[17px]">{c.body}</p>
 
       <div className="flex flex-wrap justify-center gap-2.5">
         <a href="#labs" className="roll rounded-full bg-[#111] px-6 py-3.5 text-[15px] font-semibold text-white no-underline">

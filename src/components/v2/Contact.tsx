@@ -72,7 +72,7 @@ export function Contact() {
           </p>
         </form>
       </div>
-      <p className="mono mx-auto mt-6 max-w-[1132px] text-center text-xs text-[#8a8780]">
+      <p className="mono mx-auto mt-6 max-w-[1132px] text-center text-xs text-[#6b6862]">
         © {new Date().getFullYear()} {siteCopy[locale].footer}
       </p>
     </section>
