@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { useI18n } from '../../i18n'
-import { siteCopy } from '../../content/site'
+import { siteCopy, certImages } from '../../content/site'
+import { Lightbox } from './Lightbox'
 import { Reveal, SectionHead } from './ui'
 
 const ROWS = [22, 78, 134, 190, 246, 302, 358]
@@ -10,6 +11,8 @@ export function SkillsMap() {
   const copy = siteCopy[locale]
   const c = copy.map
   const [sel, setSel] = useState('ccnp')
+  const [viewing, setViewing] = useState(false)
+  const close = useCallback(() => setViewing(false), [])
   const current = copy.certs.find((x) => x.id === sel) ?? copy.certs[0]
   const flip = locale === 'ar' ? { transform: 'scaleX(-1)' } : undefined
 
@@ -80,10 +83,25 @@ export function SkillsMap() {
         </div>
       </div>
 
-      <div className="mt-3.5 flex flex-wrap items-baseline gap-x-4 gap-y-2 rounded-2xl bg-[#111] px-5 py-4 text-[#f6f5f2]" aria-live="polite">
-        <span className="mono text-[11px] text-[#a9a59e]">{current.name} · {c.badge}</span>
-        <span className="text-base leading-normal">{current.lab}</span>
+      <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl bg-[#111] px-5 py-4 text-[#f6f5f2]">
+        <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1" aria-live="polite">
+          <span className="mono text-[11px] text-[#a9a59e]">{current.name} · {c.badge}</span>
+          <span className="text-base leading-normal">{current.lab}</span>
+        </div>
+        <button
+          type="button"
+          onClick={() => setViewing(true)}
+          className="flex min-h-[44px] items-center gap-2.5 rounded-full bg-[#f6f5f2] py-1 pe-4 ps-1 text-sm font-semibold text-[#111]"
+        >
+          <img src={certImages[current.id]} alt="" loading="lazy" className="h-9 w-12 rounded-full object-cover" />
+          {c.view}
+        </button>
       </div>
+      <Lightbox
+        item={viewing ? { image: certImages[current.id], title: current.name, subtitle: copy.certsSection.issuer } : null}
+        onClose={close}
+        closeLabel={copy.certsSection.close}
+      />
     </Reveal>
   )
 }

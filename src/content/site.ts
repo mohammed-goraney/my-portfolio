@@ -11,6 +11,17 @@ export interface Cert {
   lab: string
 }
 
+/** Certificate scans in /public, by certificate id. */
+export const certImages: Record<string, string> = {
+  ccna: '/images/Networkat/ccna-200-301.jpg',
+  ccnp: '/images/Networkat/ccnp.jpg',
+  mcsa: '/images/Networkat/mcsa.jpg',
+  rh: '/images/Networkat/redhat-linux-admin.jpg',
+  nse4: '/images/Networkat/fortigate-nse4.jpg',
+  az: '/images/Networkat/azure-cloud-fundamentals.jpg',
+  cyber: '/images/Networkat/cybersecurity.jpg',
+}
+
 export interface Tool {
   name: string
   short: string
@@ -26,7 +37,7 @@ export interface Step {
 }
 
 export interface SiteCopy {
-  nav: { map: string; labs: string; tools: string; contact: string; talk: string; lang: string }
+  nav: { map: string; certs: string; labs: string; tools: string; contact: string; talk: string; lang: string }
   hero: {
     word: string
     chips: [string, string]
@@ -40,7 +51,8 @@ export interface SiteCopy {
     ctaCv: string
     photoAlt: string
   }
-  map: { kicker: string; title: string; sub: string; hint: string; me: string; badge: string }
+  map: { kicker: string; title: string; sub: string; hint: string; me: string; badge: string; view: string }
+  certsSection: { kicker: string; title: string; sub: string; tabA: string; tabB: string; open: string; close: string; verify: string; issuer: string }
   certs: Cert[]
   labsSide: { kicker: string; name: string; meta: string }[]
   tools: { kicker: string; title: string; sub: string; hint: string; count: string; countSub: string; list: Tool[] }
@@ -73,7 +85,7 @@ export interface SiteCopy {
 }
 
 const en: SiteCopy = {
-  nav: { map: 'Skills map', labs: 'Labs', tools: 'Toolkit', contact: 'Contact', talk: "Let's talk →", lang: 'عربي' },
+  nav: { map: 'Skills map', certs: 'Certificates', labs: 'Labs', tools: 'Toolkit', contact: 'Contact', talk: "Let's talk →", lang: 'عربي' },
   hero: {
     word: 'ENGINEER',
     chips: ['Cisco · OSPF · HSRP', 'Docker · Compose'],
@@ -94,6 +106,18 @@ const en: SiteCopy = {
     hint: 'Pick a certificate to see the lab behind it.',
     me: 'Mohammed',
     badge: 'NETWORKAT · HANDS-ON',
+    view: 'View certificate',
+  },
+  certsSection: {
+    kicker: 'CERTIFICATES',
+    title: 'Every certificate,',
+    sub: 'open to check.',
+    tabA: 'Networkat · 7',
+    tabB: 'Courses & training · 13',
+    open: 'Open',
+    close: 'Close',
+    verify: 'Verify credential →',
+    issuer: 'Networkat hands-on training',
   },
   certs: [
     { id: 'ccna', name: 'CCNA 200-301', area: 'NETWORKING', lab: 'Cisco IOS labs: VLANs, inter-VLAN routing, OSPF and switch security.' },
@@ -183,7 +207,7 @@ const en: SiteCopy = {
 }
 
 const ar: SiteCopy = {
-  nav: { map: 'خريطة المهارات', labs: 'اللابات', tools: 'الأدوات', contact: 'تواصل', talk: 'لنتحدث ←', lang: 'English' },
+  nav: { map: 'خريطة المهارات', certs: 'الشهادات', labs: 'اللابات', tools: 'الأدوات', contact: 'تواصل', talk: 'لنتحدث ←', lang: 'English' },
   hero: {
     word: 'مهندس',
     chips: ['Cisco · OSPF · HSRP', 'Docker · Compose'],
@@ -204,6 +228,18 @@ const ar: SiteCopy = {
     hint: 'اختر شهادة لترى اللاب الذي بنيته عليها.',
     me: 'محمد',
     badge: 'NETWORKAT · تدريب عملي',
+    view: 'عرض الشهادة',
+  },
+  certsSection: {
+    kicker: 'الشهادات',
+    title: 'كل شهاداتي،',
+    sub: 'متاحة للاطلاع.',
+    tabA: 'Networkat · 7',
+    tabB: 'دورات وتدريبات · 13',
+    open: 'عرض',
+    close: 'إغلاق',
+    verify: 'التحقق من الشهادة ←',
+    issuer: 'تدريب عملي من Networkat',
   },
   certs: [
     { id: 'ccna', name: 'CCNA 200-301', area: 'الشبكات', lab: 'لابات عملية على Cisco IOS: VLANs والتوجيه بين الشبكات الافتراضية وOSPF وتأمين المحولات.' },

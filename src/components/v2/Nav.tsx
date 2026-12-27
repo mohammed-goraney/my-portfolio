@@ -9,6 +9,7 @@ export function Nav() {
   const [open, setOpen] = useState(false)
   const items: [string, string][] = [
     ['#map', c.map],
+    ['#certs', c.certs],
     ['#labs', c.labs],
     ['#tools', c.tools],
     ['#contact', c.contact],
