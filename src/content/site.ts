@@ -334,7 +334,7 @@ export const links = {
   email: 'moha.gora.app123@gmail.com',
   linkedin: 'https://linkedin.com/in/mohammed-abdalla-it',
   github: 'https://github.com/mohammed-goraney',
-  cv: '/Mohammed-Abdalla-ATS-Resume.pdf',
+  cv: '/MohammedAbdallaCVFull.pdf',
   campusRepo: 'https://github.com/mohammed-goraney/ccnp-enterprise-campus-network-lab',
   votingRepo: 'https://github.com/mohammed-goraney/docker-example-voting-app-lab',
 }
