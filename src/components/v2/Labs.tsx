@@ -1,7 +1,51 @@
-import { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../../i18n'
-import { siteCopy, links } from '../../content/site'
+import { siteCopy, links, type CaseStudy } from '../../content/site'
 import { Reveal, Roll, SectionHead, useReducedMotion } from './ui'
+
+function CaseStudyPanel({ data, id }: { data: CaseStudy; id: string }) {
+  const { locale } = useI18n()
+  const c = siteCopy[locale].cases
+  const [open, setOpen] = useState(false)
+  const block = (label: string, body: React.ReactNode) => (
+    <div className="flex flex-col gap-1.5">
+      <span className="mono text-[11px] uppercase tracking-wide text-[#6b6862]">{label}</span>
+      <div className="text-sm leading-relaxed text-[#2b2a28]">{body}</div>
+    </div>
+  )
+  const list = (items: string[]) => (
+    <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+      {items.map((x) => (
+        <li key={x} className="flex gap-2"><span aria-hidden="true" className="mt-[9px] h-1 w-1 flex-none rounded-full bg-[#111]" />{x}</li>
+      ))}
+    </ul>
+  )
+  return (
+    <div className="border-t border-[#eeece8] pt-3">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen(!open)}
+        className="flex min-h-[44px] w-full items-center justify-between gap-3 text-start text-sm font-semibold"
+      >
+        {open ? c.less : c.more}
+        <span aria-hidden="true" className={`ease inline-block text-lg ${open ? 'rotate-45' : ''}`}>+</span>
+      </button>
+      <div id={id} className={`grid transition-[grid-template-rows] duration-500 ease-out ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+        <div className="overflow-hidden" hidden={!open}>
+          <div className="flex flex-col gap-4 pb-2 pt-2">
+            {block(c.labels.challenge, data.challenge)}
+            {block(c.labels.approach, data.approach)}
+            {block(c.labels.architecture, <span className="mono block rounded-xl bg-[#faf9f7] p-3 text-xs leading-relaxed" dir="auto">{data.architecture}</span>)}
+            {block(c.labels.decisions, list(data.decisions))}
+            {block(c.labels.lessons, list(data.lessons))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 type NodeName = 'EDGE' | 'CORE 1' | 'CORE 2' | 'DIST 1' | 'DIST 2' | 'ACCESS 1' | 'ACCESS 2'
 
@@ -74,6 +118,7 @@ function CampusLab() {
         </span>
       </div>
       <p className="m-0 text-sm leading-relaxed text-[#55524d]">{c.body}</p>
+      <CaseStudyPanel data={siteCopy[locale].cases.campus} id="case-campus" />
       <a href={links.campusRepo} target="_blank" rel="noreferrer" className="text-sm font-semibold text-[#111]">GitHub →</a>
     </article>
   )
@@ -133,6 +178,7 @@ function VotingLab() {
         <button type="button" disabled={busy} onClick={() => vote('b')} className="rounded-full border border-[#dddad4] bg-white px-[18px] py-2.5 text-sm font-semibold text-[#111] disabled:opacity-60">{c.voteB}</button>
       </div>
       <p className="m-0 text-sm leading-relaxed text-[#55524d]">{c.body}</p>
+      <CaseStudyPanel data={siteCopy[locale].cases.vote} id="case-vote" />
       <a href={links.votingRepo} target="_blank" rel="noreferrer" className="text-sm font-semibold text-[#111]">GitHub →</a>
     </article>
   )
@@ -144,7 +190,7 @@ export function Labs() {
   return (
     <Reveal id="labs" className="mx-auto max-w-[1180px] px-6 py-16">
       <SectionHead kicker={c.kicker} title={c.title} sub={c.sub} />
-      <div className="mt-9 grid gap-[18px] [grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))]">
+      <div className="mt-9 grid items-start gap-[18px] [grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))]">
         <CampusLab />
         <VotingLab />
       </div>

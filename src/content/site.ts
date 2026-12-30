@@ -36,6 +36,14 @@ export interface Step {
   done: boolean
 }
 
+export interface CaseStudy {
+  challenge: string
+  approach: string
+  architecture: string
+  decisions: string[]
+  lessons: string[]
+}
+
 export interface SiteCopy {
   nav: { map: string; certs: string; labs: string; tools: string; contact: string; talk: string; lang: string }
   hero: {
@@ -72,6 +80,13 @@ export interface SiteCopy {
       ariaFailed: string
     }
     vote: { kicker: string; name: string; a: string; b: string; voteA: string; voteB: string; body: string }
+  }
+  cases: {
+    more: string
+    less: string
+    labels: { challenge: string; approach: string; architecture: string; decisions: string; lessons: string }
+    campus: CaseStudy
+    vote: CaseStudy
   }
   journey: { kicker: string; title: string; sub: string; steps: Step[] }
   contact: {
@@ -174,6 +189,41 @@ const en: SiteCopy = {
       voteA: 'Vote Cats',
       voteB: 'Vote Dogs',
       body: 'Your vote travels the real path: vote app, Redis queue, worker, PostgreSQL, result app. One compose file, one network.',
+    },
+  },
+  cases: {
+    more: 'Read the full case study',
+    less: 'Hide the case study',
+    labels: { challenge: 'Challenge', approach: 'Approach', architecture: 'Architecture', decisions: 'Key decisions', lessons: 'What I learned' },
+    campus: {
+      challenge: 'Design a company network with no single point of failure that still routes traffic efficiently and stays easy to manage.',
+      approach: 'Hierarchical model: LACP EtherChannel on the backbone, HSRP on the distribution SVIs, OSPF Area 0 for routing, and 802.1Q trunks from both access switches to both distribution switches.',
+      architecture: 'ISP → Edge router → two L3 core switches (LACP) → DIST 1 / DIST 2 (HSRP, inter-VLAN routing) → ACCESS 1 / ACCESS 2 (dual uplinks)',
+      decisions: [
+        'Separate VLANs for Users, HR, Finance, IT, Sales and Servers, with management VLAN 99 and native VLAN 999.',
+        'EtherChannel between the cores to add backbone bandwidth and survive a link failure.',
+        'Access switches kept Layer 2, managed over SSH on their own VLAN.',
+      ],
+      lessons: [
+        'Building fault-tolerant networks with Cisco best practices.',
+        'Inter-VLAN routing and HSRP for gateway redundancy.',
+        'Access-layer security: Port Security, PortFast, BPDU Guard and shutting unused ports.',
+      ],
+    },
+    vote: {
+      challenge: 'Make five containers find and talk to each other reliably: service discovery, networking, environment variables and a background worker.',
+      approach: 'All five services in one docker-compose.yml on a shared network, with docker logs to trace problems between containers.',
+      architecture: 'Vote app → Redis (queue) → Worker → PostgreSQL → Result app',
+      decisions: [
+        'Redis as the queue between the vote app and the worker.',
+        'PostgreSQL as the single source of truth for votes.',
+        'One compose file to define and start the whole stack.',
+      ],
+      lessons: [
+        'Running and debugging multi-container apps with docker logs.',
+        'Docker networking: finding services by container name.',
+        'Environment variables and the role of background workers.',
+      ],
     },
   },
   journey: {
@@ -296,6 +346,41 @@ const ar: SiteCopy = {
       voteA: 'صوّت للقطط',
       voteB: 'صوّت للكلاب',
       body: 'يمر صوتك بالمسار الحقيقي: تطبيق التصويت، ثم طابور Redis، ثم العامل، ثم PostgreSQL، ثم تطبيق النتائج. ملف Compose واحد وشبكة واحدة.',
+    },
+  },
+  cases: {
+    more: 'اقرأ دراسة الحالة كاملة',
+    less: 'إخفاء دراسة الحالة',
+    labels: { challenge: 'التحدي', approach: 'المنهج', architecture: 'البنية', decisions: 'القرارات الأساسية', lessons: 'ما تعلّمته' },
+    campus: {
+      challenge: 'تصميم شبكة لشركة بلا نقطة فشل واحدة، مع توجيه فعّال لحركة البيانات وسهولة في الإدارة.',
+      approach: 'النموذج الهرمي: LACP EtherChannel في العمود الفقري، وHSRP على واجهات SVI في طبقة التوزيع، وOSPF Area 0 للتوجيه، ووصلات 802.1Q من محوّلي الوصول إلى محوّلي التوزيع كليهما.',
+      architecture: 'مزوّد الخدمة ← الموجّه الطرفي ← محوّلان رئيسيان من الطبقة الثالثة (LACP) ← DIST 1 / DIST 2 (HSRP والتوجيه بين الشبكات الافتراضية) ← ACCESS 1 / ACCESS 2 (وصلات مزدوجة)',
+      decisions: [
+        'شبكات VLAN منفصلة للمستخدمين والموارد البشرية والمالية وتقنية المعلومات والمبيعات والخوادم، مع VLAN 99 للإدارة وVLAN 999 كشبكة أصلية.',
+        'EtherChannel بين المحوّلين الرئيسيين لزيادة سعة العمود الفقري وتحمّل تعطّل وصلة.',
+        'إبقاء محوّلات الوصول في الطبقة الثانية، وإدارتها عبر SSH على شبكتها الخاصة.',
+      ],
+      lessons: [
+        'بناء شبكات تتحمّل الأعطال وفق أفضل ممارسات Cisco.',
+        'التوجيه بين الشبكات الافتراضية وHSRP لتكرار البوابة.',
+        'تأمين طبقة الوصول: Port Security وPortFast وBPDU Guard وإغلاق المنافذ غير المستخدمة.',
+      ],
+    },
+    vote: {
+      challenge: 'جعل خمس حاويات تتعرّف على بعضها وتتواصل بثبات: اكتشاف الخدمات والشبكات ومتغيرات البيئة والعامل الخلفي.',
+      approach: 'الخدمات الخمس في ملف docker-compose.yml واحد على شبكة مشتركة، مع docker logs لتتبّع المشكلات بين الحاويات.',
+      architecture: 'تطبيق التصويت ← Redis (طابور) ← العامل ← PostgreSQL ← تطبيق النتائج',
+      decisions: [
+        'Redis طابورًا بين تطبيق التصويت والعامل.',
+        'PostgreSQL مصدرًا وحيدًا للأصوات.',
+        'ملف Compose واحد لتعريف المنظومة كاملة وتشغيلها.',
+      ],
+      lessons: [
+        'تشغيل التطبيقات متعددة الحاويات وتتبّع أخطائها بـ docker logs.',
+        'شبكات Docker: الوصول إلى الخدمات باسم الحاوية.',
+        'متغيرات البيئة ودور العامل الخلفي.',
+      ],
     },
   },
   journey: {
