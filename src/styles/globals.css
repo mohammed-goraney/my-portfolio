@@ -16,6 +16,7 @@
   --card: #ffffff;
   --up: #1f9d55;
   --down: #d1453b;
+  --gold: #c9975e;
 }
 
 html {
@@ -37,8 +38,8 @@ html[dir='rtl'] body {
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--gold);
+  color: var(--ink);
 }
 
 .mono {
@@ -82,8 +83,8 @@ html[dir='rtl'] body {
 
 /* ---------- Status dot ---------- */
 @keyframes ping {
-  0% { box-shadow: 0 0 0 0 rgba(31, 157, 85, 0.45); }
-  100% { box-shadow: 0 0 0 10px rgba(31, 157, 85, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(201, 151, 94, 0.5); }
+  100% { box-shadow: 0 0 0 10px rgba(201, 151, 94, 0); }
 }
 .ping {
   animation: ping 1.6s ease-out infinite;

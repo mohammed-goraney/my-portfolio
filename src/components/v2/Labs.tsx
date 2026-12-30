@@ -16,7 +16,7 @@ function CaseStudyPanel({ data, id }: { data: CaseStudy; id: string }) {
   const list = (items: string[]) => (
     <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
       {items.map((x) => (
-        <li key={x} className="flex gap-2"><span aria-hidden="true" className="mt-[9px] h-1 w-1 flex-none rounded-full bg-[#111]" />{x}</li>
+        <li key={x} className="flex gap-2"><span aria-hidden="true" className="mt-[9px] h-1 w-1 flex-none rounded-full bg-[#c9975e]" />{x}</li>
       ))}
     </ul>
   )
@@ -84,7 +84,7 @@ function CampusLab() {
               <line
                 key={a + b}
                 x1={POS[a][0]} y1={POS[a][1]} x2={POS[b][0]} y2={POS[b][1]}
-                stroke={dead ? '#d1453b' : hot ? '#111' : '#cfcbc4'}
+                stroke={dead ? '#d1453b' : hot ? '#C9975E' : '#cfcbc4'}
                 strokeWidth={hot ? 2 : 1.2}
                 strokeDasharray={dead ? '3 3' : hot ? '4 4' : undefined}
                 className={hot ? 'live' : undefined}
@@ -100,7 +100,7 @@ function CampusLab() {
             <span
               key={n}
               className={`mono ease absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg border px-2 py-1 text-xs ${
-                dead ? 'border-[#d1453b] bg-[#fdecea] text-[#b3261e]' : act ? 'border-[#111] bg-[#111] text-white' : 'border-[#dddad4] bg-white text-[#111]'
+                dead ? 'border-[#d1453b] bg-[#fdecea] text-[#b3261e]' : act ? 'border-[#c9975e] bg-[#111] text-white' : 'border-[#dddad4] bg-white text-[#111]'
               }`}
               style={{ left: `${POS[n][0]}%`, top: `${POS[n][1]}%` }}
             >
@@ -159,13 +159,13 @@ function VotingLab() {
       <div dir="ltr" className="rounded-2xl border border-[#eeece8] bg-[#faf9f7] px-[18px] pb-[22px] pt-9">
         <div className="relative mx-[6%] h-0.5 bg-[#dddad4]">
           <span
-            className="absolute -top-1.5 -ml-[7px] h-3.5 w-3.5 rounded-full bg-[#111] shadow-[0_0_0_5px_rgba(17,17,17,0.08)] transition-[left] duration-[420ms]"
+            className="absolute -top-1.5 -ml-[7px] h-3.5 w-3.5 rounded-full bg-[#c9975e] shadow-[0_0_0_5px_rgba(201,151,94,0.18)] transition-[left] duration-[420ms]"
             style={{ left: `${busy ? stage * 25 : 0}%`, opacity: busy ? 1 : 0.25 }}
           />
         </div>
         <div className="mono mt-4 grid grid-cols-5 text-center text-[11px] sm:text-xs">
           {SERVICES.map((s, i) => (
-            <span key={s} className={`rounded-lg py-1.5 transition-colors ${stage === i ? 'bg-[#111] text-white' : 'text-[#55524d]'}`}>{s}</span>
+            <span key={s} className={`rounded-lg py-1.5 transition-colors ${stage === i ? 'bg-[#111] text-[#e0b98a]' : 'text-[#55524d]'}`}>{s}</span>
           ))}
         </div>
         <div className="mt-5 flex justify-center gap-7 text-center" aria-live="polite">

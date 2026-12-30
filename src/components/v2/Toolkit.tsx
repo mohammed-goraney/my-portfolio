@@ -21,7 +21,7 @@ export function Toolkit() {
             {tool.short}
           </span>
           <span className="flex flex-col gap-0.5">
-            <span className="mono text-[11px] text-[#a9a59e]">{tool.tag}</span>
+            <span className="mono text-[11px] text-[#e0b98a]">{tool.tag}</span>
             <span className="text-base font-semibold">{tool.name}</span>
             <span className="text-sm leading-normal text-[#bdb9b2]">{tool.what}</span>
           </span>
@@ -36,7 +36,7 @@ export function Toolkit() {
             aria-pressed={k === i}
             onClick={() => setI(k)}
             className={`min-h-[44px] rounded-full border px-4 text-sm font-semibold transition-colors ${
-              k === i ? 'border-[#111] bg-[#111] text-white' : 'border-[#e4e2dd] bg-white text-[#111]'
+              k === i ? 'border-[#c9975e] bg-[#111] text-white' : 'border-[#e4e2dd] bg-white text-[#111]'
             }`}
           >
             {t.name}
@@ -51,7 +51,7 @@ export function Toolkit() {
               <span key={t} className="absolute inset-0" style={{ transform: `rotate(${t * 7.5}deg)` }}>
                 <span
                   className="absolute left-1/2 top-0 w-px"
-                  style={{ height: t % 4 === 0 ? 12 : 6, background: t % 4 === 0 ? '#111' : '#bdb9b2' }}
+                  style={{ height: t % 4 === 0 ? 12 : 6, background: t % 4 === 0 ? '#c9975e' : '#bdb9b2' }}
                 />
               </span>
             ))}
@@ -75,7 +75,7 @@ export function Toolkit() {
                     aria-pressed={on}
                     onClick={() => setI(k)}
                     className={`dial-chip inline-block whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.06)] transition-colors ${
-                      on ? 'border-[#111] bg-[#111] text-white' : 'border-[#e4e2dd] bg-white text-[#111] hover:border-[#111]'
+                      on ? 'border-[#c9975e] bg-[#111] text-white' : 'border-[#e4e2dd] bg-white text-[#111] hover:border-[#111]'
                     }`}
                   >
                     {t.name}

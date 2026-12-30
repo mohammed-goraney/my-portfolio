@@ -50,7 +50,7 @@ export function Certificates() {
             aria-selected={tab === t}
             onClick={() => setTab(t)}
             className={`min-h-[44px] rounded-full border px-4 text-sm font-semibold transition-colors ${
-              tab === t ? 'border-[#111] bg-[#111] text-white' : 'border-[#e4e2dd] bg-white text-[#111] hover:border-[#111]'
+              tab === t ? 'border-[#c9975e] bg-[#111] text-white' : 'border-[#e4e2dd] bg-white text-[#111] hover:border-[#111]'
             }`}
           >
             {t === 'a' ? c.tabA : c.tabB}

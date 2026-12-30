@@ -32,11 +32,11 @@ export function SkillsMap() {
                 aria-pressed={on}
                 onClick={() => setSel(cert.id)}
                 className={`flex h-12 items-center justify-between gap-2 rounded-xl border px-3.5 text-start text-sm transition-colors ${
-                  on ? 'border-[#111] bg-[#111] text-white' : 'border-[#e4e2dd] bg-[#faf9f7] text-[#111] hover:border-[#bdb9b2]'
+                  on ? 'border-[#111] bg-[#111] text-white shadow-[inset_3px_0_0_#c9975e] rtl:shadow-[inset_-3px_0_0_#c9975e]' : 'border-[#e4e2dd] bg-[#faf9f7] text-[#111] hover:border-[#bdb9b2]'
                 }`}
               >
                 <span className="font-semibold">{cert.name}</span>
-                <span className={`mono text-[10px] ${on ? 'text-[#bdb9b2]' : 'text-[#6b6862]'}`}>{cert.area}</span>
+                <span className={`mono text-[10px] ${on ? 'text-[#e0b98a]' : 'text-[#6b6862]'}`}>{cert.area}</span>
               </button>
             )
           })}
@@ -50,8 +50,8 @@ export function SkillsMap() {
                 key={cert.id}
                 d={`M0 ${ROWS[i]} C80 ${ROWS[i]} 90 196 160 196`}
                 fill="none"
-                stroke={on ? '#111' : '#d6d3cd'}
-                strokeWidth={1.5}
+                stroke={on ? '#C9975E' : '#d6d3cd'}
+                strokeWidth={on ? 2 : 1.5}
                 strokeDasharray={on ? '4 4' : undefined}
                 className={on ? 'live' : undefined}
                 vectorEffect="non-scaling-stroke"
@@ -61,15 +61,15 @@ export function SkillsMap() {
         </svg>
 
         <div className="mx-auto my-4 flex flex-none flex-col items-center gap-2">
-          <div className="flex h-28 w-28 items-center justify-center rounded-full border border-dashed border-[#bdb9b2]">
+          <div className="flex h-28 w-28 items-center justify-center rounded-full border border-dashed border-[#c9975e]">
             <img src="/images/hero/portrait-cutout.webp" alt="" width={92} height={92} loading="lazy" className="h-[92px] w-[92px] rounded-full bg-[#eeece8] object-cover object-top" />
           </div>
           <span className="text-[13px] font-semibold">{c.me}</span>
         </div>
 
         <svg className="wires h-[392px] min-w-[60px] flex-[1_1_90px]" viewBox="0 0 120 392" preserveAspectRatio="none" aria-hidden="true" style={flip}>
-          <path d="M0 196 C60 196 60 110 120 110" fill="none" stroke="#111" strokeWidth={1.5} strokeDasharray="4 4" className="live" vectorEffect="non-scaling-stroke" />
-          <path d="M0 196 C60 196 60 282 120 282" fill="none" stroke="#111" strokeWidth={1.5} strokeDasharray="4 4" className="live" vectorEffect="non-scaling-stroke" />
+          <path d="M0 196 C60 196 60 110 120 110" fill="none" stroke="#C9975E" strokeWidth={1.5} strokeDasharray="4 4" className="live" vectorEffect="non-scaling-stroke" />
+          <path d="M0 196 C60 196 60 282 120 282" fill="none" stroke="#C9975E" strokeWidth={1.5} strokeDasharray="4 4" className="live" vectorEffect="non-scaling-stroke" />
         </svg>
 
         <div className="flex min-w-0 flex-[1_1_240px] flex-col gap-3.5">
@@ -85,7 +85,7 @@ export function SkillsMap() {
 
       <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl bg-[#111] px-5 py-4 text-[#f6f5f2]">
         <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1" aria-live="polite">
-          <span className="mono text-[11px] text-[#a9a59e]">{current.name} · {c.badge}</span>
+          <span className="mono text-[11px] text-[#e0b98a]">{current.name} · {c.badge}</span>
           <span className="text-base leading-normal">{current.lab}</span>
         </div>
         <button

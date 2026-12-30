@@ -13,7 +13,7 @@ export function Journey() {
           <div
             key={s.title}
             className={`flex flex-col gap-1.5 rounded-[18px] p-[18px] ${
-              s.done ? 'border border-[#e4e2dd] border-t-[3px] border-t-[#1f9d55] bg-white' : 'border border-dashed border-[#cfcbc4]'
+              s.done ? 'border border-[#e4e2dd] border-t-[3px] border-t-[#c9975e] bg-white' : 'border border-dashed border-[#cfcbc4]'
             }`}
           >
             <span className="mono text-[11px] text-[#6b6862]">{s.when}</span>

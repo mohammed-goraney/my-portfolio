@@ -39,16 +39,16 @@ export function Hero() {
           style={{ ...move(8, 6), WebkitMaskImage: 'linear-gradient(to bottom, #000 78%, transparent)', maskImage: 'linear-gradient(to bottom, #000 78%, transparent)' }}
         />
         <span className="ease absolute start-[4%] top-[46%] hidden items-center gap-1.5 rounded-full border border-[#e4e2dd] bg-white px-3 py-1.5 text-xs font-semibold shadow-[0_6px_18px_rgba(0,0,0,0.06)] sm:flex" style={move(16, 12)}>
-          <span className="h-1.5 w-1.5 rounded-full bg-[#111]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#c9975e]" />
           {c.chips[0]}
         </span>
         <span className="ease absolute end-[4%] top-[62%] hidden items-center gap-1.5 rounded-full border border-[#e4e2dd] bg-white px-3 py-1.5 text-xs font-semibold shadow-[0_6px_18px_rgba(0,0,0,0.06)] sm:flex" style={move(16, 12)}>
-          <span className="h-1.5 w-1.5 rounded-full bg-[#111]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#c9975e]" />
           {c.chips[1]}
         </span>
         <span className="absolute bottom-3.5 left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full bg-[#111] p-1 text-xs text-white">
           <span className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 font-semibold text-[#111]">
-            <span className="ping h-[7px] w-[7px] rounded-full bg-[#1f9d55]" />
+            <span className="ping h-[7px] w-[7px] rounded-full bg-[#c9975e]" />
             {c.open}
           </span>
           <span className="px-3 py-1.5">{c.city}</span>

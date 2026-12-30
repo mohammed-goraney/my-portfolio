@@ -34,6 +34,7 @@ export function Nav() {
             className="h-8 w-8 rounded-full bg-[#e2dfd9] object-cover object-top"
           />
           <span className="text-[15px] font-semibold">{siteCopy[locale].footer}</span>
+          <span aria-hidden="true" className="ping h-1.5 w-1.5 rounded-full bg-[#c9975e]" />
         </a>
         <div className="mx-auto hidden flex-wrap gap-1 rounded-full border border-[#e4e2dd] bg-white p-1 text-[13px] md:flex">
           {items.map(([href, label]) => (

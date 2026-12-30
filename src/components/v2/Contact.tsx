@@ -48,7 +48,7 @@ export function Contact() {
         <h2 className="m-0 text-[clamp(32px,5vw,56px)] font-bold leading-[1.08] tracking-[-0.04em]">
           {c.title}
           <br />
-          <span className="text-[#8a8780]">{c.sub}</span>
+          <span className="text-[#e0b98a]">{c.sub}</span>
         </h2>
         <p className="m-0 max-w-[560px] text-[15px] text-[#bdb9b2]">{c.roles}</p>
         <div className="flex flex-wrap justify-center gap-2.5">
