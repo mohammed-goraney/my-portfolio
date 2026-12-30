@@ -5,6 +5,21 @@ import { coursesData } from '../../data/courses.data'
 import { Reveal, SectionHead } from './ui'
 import { Lightbox, type LightboxItem } from './Lightbox'
 
+/** Display order for the courses tab, as Mohammed asked: McKinsey, networking, light current, Terre des hommes, then the rest. */
+const COURSE_ORDER = [
+  'mckinsey-forward',
+  'encor-350-401',
+  'advanced-routing',
+  'network-security-automation',
+  'enterprise-network-design',
+  'wfp-light-current-systems',
+  'unhcr-sport-for-protection-tot',
+]
+const rank = (id: string) => {
+  const i = COURSE_ORDER.indexOf(id)
+  return i === -1 ? COURSE_ORDER.length : i
+}
+
 interface Card extends LightboxItem {
   key: string
   meta: string
@@ -25,7 +40,8 @@ export function Certificates() {
     subtitle: c.issuer,
     meta: cert.area,
   }))
-  const courses: Card[] = coursesData.courses
+  const courses: Card[] = [...coursesData.courses]
+    .sort((a, b) => rank(a.id) - rank(b.id))
     .filter((x) => x.certificateImage)
     .map((x) => ({
       key: x.id,
