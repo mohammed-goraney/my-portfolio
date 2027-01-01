@@ -23,7 +23,7 @@ export function Nav() {
   }, [open])
 
   return (
-    <nav className="sticky top-0 z-20 bg-[rgba(246,245,242,0.9)] backdrop-blur-md">
+    <nav className="intro-fade sticky top-0 z-20 bg-[rgba(246,245,242,0.9)] backdrop-blur-md">
       <div className="mx-auto flex max-w-[1180px] flex-wrap items-center gap-3 px-5 py-3 md:px-6 md:py-3.5">
         <a href="#top" className="flex items-center gap-2.5 text-inherit no-underline">
           <img

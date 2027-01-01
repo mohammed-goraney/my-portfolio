@@ -1,6 +1,5 @@
 /* Portfolio — light theme, global styles */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -125,6 +124,33 @@ html[dir='rtl'] body {
   transition: all 0.35s ease;
 }
 
+/* Opening sequence: everything in the hero settles in over about a second. */
+@keyframes intro-rise {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes intro-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes intro-photo {
+  from { opacity: 0; translate: 0 28px; scale: 0.97; filter: blur(10px); }
+  to { opacity: 1; translate: 0 0; scale: 1; filter: blur(0); }
+}
+.intro {
+  animation: intro-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.intro-fade {
+  animation: intro-fade 0.7s ease both;
+  animation-delay: var(--d, 0s);
+}
+.intro-photo { opacity: 0; }
+.intro-photo.is-in {
+  animation: intro-photo 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: 0.1s;
+}
+
 @media (hover: none) {
   .dial, .dial-chip { animation: none; }
 }
@@ -135,7 +161,8 @@ html[dir='rtl'] body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .word, .ping, .live, .dial, .dial-chip { animation: none; }
+  .word, .ping, .live, .dial, .dial-chip, .intro, .intro-fade, .intro-photo.is-in { animation: none; }
+  .intro-photo { opacity: 1; }
   .roll-inner, .ease { transition: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
