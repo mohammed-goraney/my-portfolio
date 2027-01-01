@@ -68,6 +68,8 @@ export interface SiteCopy {
     kicker: string
     title: string
     sub: string
+    parts: { overview: string; topology: string; tryHsrp: string; tryVote: string; enlarge: string }
+    facts: string[]
     campus: {
       kicker: string
       name: string
@@ -172,6 +174,8 @@ const en: SiteCopy = {
     kicker: 'LABS · TRY THEM',
     title: "Don't read about my labs.",
     sub: 'Break one.',
+    parts: { overview: 'Overview', topology: 'Topology', tryHsrp: 'Try it · HSRP failover', tryVote: 'Try it · Cast a vote', enlarge: 'Tap to enlarge' },
+    facts: ['10 devices', '3 tiers', 'OSPF Area 0', 'HSRP', 'LACP', '7 VLANs'],
     campus: {
       kicker: 'LAB 01 · CCNP ENCOR · EVE-NG',
       name: 'Goraney Technologies campus',
@@ -331,6 +335,8 @@ const ar: SiteCopy = {
     kicker: 'اللابات · جرّبها',
     title: 'لا تقرأ عن لاباتي،',
     sub: 'جرّب أن تُعطّل واحدًا.',
+    parts: { overview: 'نظرة عامة', topology: 'مخطط الشبكة', tryHsrp: 'جرّبه · تبديل HSRP', tryVote: 'جرّبه · أدلِ بصوتك', enlarge: 'اضغط للتكبير' },
+    facts: ['10 أجهزة', '3 طبقات', 'OSPF Area 0', 'HSRP', 'LACP', '7 VLANs'],
     campus: {
       kicker: 'اللاب 01 · CCNP ENCOR · EVE-NG',
       name: 'شبكة Goraney Technologies',

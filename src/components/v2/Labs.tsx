@@ -48,6 +48,15 @@ function CaseStudyPanel({ data, id }: { data: CaseStudy; id: string }) {
   )
 }
 
+function Part({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="mono flex items-center gap-2 text-[11px] uppercase tracking-wide text-[#6b6862]">
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#c9975e]" />
+      {children}
+    </span>
+  )
+}
+
 type NodeName = 'EDGE' | 'CORE 1' | 'CORE 2' | 'DIST 1' | 'DIST 2' | 'ACCESS 1' | 'ACCESS 2'
 
 const POS: Record<NodeName, [number, number]> = {
@@ -73,10 +82,36 @@ function CampusLab() {
   const [topo, setTopo] = useState<LightboxItem | null>(null)
   const active: NodeName = down ? 'DIST 2' : 'DIST 1'
 
+  const parts = siteCopy[locale].labs.parts
+  const openTopo = () => setTopo({ image: '/images/projects/campus-topology.webp', title: c.name, subtitle: c.topoMeta })
   return (
-    <article className="flex flex-col gap-3.5 rounded-3xl border border-[#e4e2dd] bg-white p-6">
-      <span className="mono text-[11px] text-[#6b6862]">{c.kicker}</span>
-      <h3 className="m-0 text-2xl font-bold tracking-[-0.02em]">{c.name}</h3>
+    <article className="flex flex-col gap-5 rounded-3xl border border-[#e4e2dd] bg-white p-6">
+      <div className="flex flex-col gap-1.5">
+        <span className="mono text-[11px] text-[#6b6862]">{c.kicker}</span>
+        <h3 className="m-0 text-2xl font-bold tracking-[-0.02em]">{c.name}</h3>
+      </div>
+
+      <section className="flex flex-col gap-2.5">
+        <Part>{parts.overview}</Part>
+        <p className="m-0 text-sm leading-relaxed text-[#55524d]">{c.body}</p>
+        <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
+          {siteCopy[locale].labs.facts.map((f) => (
+            <li key={f} className="mono rounded-full border border-[#e4e2dd] bg-[#faf9f7] px-2.5 py-1 text-[11px] text-[#2b2a28]" dir="auto">{f}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="flex flex-col gap-2.5">
+        <Part>{parts.topology}</Part>
+        <button type="button" onClick={openTopo} aria-label={`${c.topo}: ${c.topoMeta}`} className="group relative overflow-hidden rounded-2xl border border-[#eeece8] bg-[#f6f5f2] p-0 transition-colors hover:border-[#c9975e]">
+          <img src="/images/projects/campus-topology.webp" alt="" width={1600} height={1060} loading="lazy" className="block h-auto w-full" />
+          <span className="absolute bottom-2.5 end-2.5 rounded-full bg-[#111] px-3 py-1.5 text-[11px] font-semibold text-white opacity-90 transition-opacity group-hover:opacity-100">{parts.enlarge} ↗</span>
+        </button>
+        <span className="mono text-[11px] text-[#6b6862]">{c.topoMeta}</span>
+      </section>
+
+      <section className="flex flex-col gap-2.5">
+        <Part>{parts.tryHsrp}</Part>
       <div dir="ltr" role="img" aria-label={down ? c.ariaFailed : c.ariaOk} className="relative h-[250px] rounded-2xl border border-[#eeece8] bg-[#faf9f7]">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 h-full w-full">
           {PAIRS.map(([a, b]) => {
@@ -119,19 +154,8 @@ function CampusLab() {
           {down ? c.failed : c.ok}
         </span>
       </div>
-      <p className="m-0 text-sm leading-relaxed text-[#55524d]">{c.body}</p>
-      <button
-        type="button"
-        onClick={() => setTopo({ image: '/images/projects/campus-topology.webp', title: c.name, subtitle: c.topoMeta })}
-        className="group flex items-center gap-3.5 rounded-2xl border border-[#e4e2dd] bg-[#faf9f7] p-2.5 pe-4 text-start transition-colors hover:border-[#c9975e]"
-      >
-        <img src="/images/projects/campus-topology.webp" alt="" width={120} height={80} loading="lazy" className="h-[68px] w-[102px] flex-none rounded-xl border border-[#eeece8] bg-white object-cover" />
-        <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="text-sm font-semibold text-[#111]">{c.topo}</span>
-          <span className="mono text-[11px] text-[#6b6862]">{c.topoMeta}</span>
-        </span>
-        <span aria-hidden="true" className="ms-auto text-lg text-[#c9975e] transition-transform group-hover:translate-x-0.5 rtl:rotate-180">→</span>
-      </button>
+      </section>
+
       <Lightbox item={topo} onClose={() => setTopo(null)} closeLabel={siteCopy[locale].certsSection.close} />
       <CaseStudyPanel data={siteCopy[locale].cases.campus} id="case-campus" />
       <a href={links.campusRepo} target="_blank" rel="noreferrer" className="text-sm font-semibold text-[#111]">GitHub →</a>
@@ -168,9 +192,17 @@ function VotingLab() {
   const busy = stage >= 0
 
   return (
-    <article className="flex flex-col gap-3.5 rounded-3xl border border-[#e4e2dd] bg-white p-6">
-      <span className="mono text-[11px] text-[#6b6862]">{c.kicker}</span>
-      <h3 className="m-0 text-2xl font-bold tracking-[-0.02em]">{c.name}</h3>
+    <article className="flex flex-col gap-5 rounded-3xl border border-[#e4e2dd] bg-white p-6">
+      <div className="flex flex-col gap-1.5">
+        <span className="mono text-[11px] text-[#6b6862]">{c.kicker}</span>
+        <h3 className="m-0 text-2xl font-bold tracking-[-0.02em]">{c.name}</h3>
+      </div>
+      <section className="flex flex-col gap-2.5">
+        <Part>{siteCopy[locale].labs.parts.overview}</Part>
+        <p className="m-0 text-sm leading-relaxed text-[#55524d]">{c.body}</p>
+      </section>
+      <section className="flex flex-col gap-2.5">
+        <Part>{siteCopy[locale].labs.parts.tryVote}</Part>
       <div dir="ltr" className="rounded-2xl border border-[#eeece8] bg-[#faf9f7] px-[18px] pb-[22px] pt-9">
         <div className="relative mx-[6%] h-0.5 bg-[#dddad4]">
           <span
@@ -192,7 +224,7 @@ function VotingLab() {
         <button type="button" disabled={busy} onClick={() => vote('a')} className="rounded-full bg-[#111] px-[18px] py-[11px] text-sm font-semibold text-white disabled:opacity-60">{c.voteA}</button>
         <button type="button" disabled={busy} onClick={() => vote('b')} className="rounded-full border border-[#dddad4] bg-white px-[18px] py-2.5 text-sm font-semibold text-[#111] disabled:opacity-60">{c.voteB}</button>
       </div>
-      <p className="m-0 text-sm leading-relaxed text-[#55524d]">{c.body}</p>
+      </section>
       <CaseStudyPanel data={siteCopy[locale].cases.vote} id="case-vote" />
       <a href={links.votingRepo} target="_blank" rel="noreferrer" className="text-sm font-semibold text-[#111]">GitHub →</a>
     </article>
