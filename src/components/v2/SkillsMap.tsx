@@ -86,7 +86,7 @@ export function SkillsMap() {
       <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl bg-[#111] px-5 py-4 text-[#f6f5f2]">
         <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1" aria-live="polite">
           <span className="mono text-[11px] text-[#e0b98a]">{current.name} · {c.badge}</span>
-          <span className="text-base leading-normal">{current.lab}</span>
+          {current.lab && <span className="text-base leading-normal">{current.lab}</span>}
         </div>
         <button
           type="button"

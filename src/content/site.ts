@@ -140,7 +140,7 @@ const en: SiteCopy = {
     { id: 'mcsa', name: 'MCSA', area: 'WINDOWS SERVER', lab: 'Active Directory, domain setup, DHCP and Group Policy.' },
     { id: 'rh', name: 'Red Hat Linux Admin', area: 'LINUX', lab: 'Hands-on RHCSA practice in Red Hat Linux administration.' },
     { id: 'nse4', name: 'FortiGate NSE4', area: 'SECURITY', lab: 'FortiGate firewall labs built and configured in VMware.' },
-    { id: 'az', name: 'Azure Fundamentals', area: 'CLOUD', lab: 'Lab details coming soon.' },
+    { id: 'az', name: 'Azure Fundamentals', area: 'CLOUD', lab: '' },
     { id: 'cyber', name: 'Cybersecurity', area: 'SECURITY', lab: 'Foundations of network security.' },
   ],
   labsSide: [
@@ -297,7 +297,7 @@ const ar: SiteCopy = {
     { id: 'mcsa', name: 'MCSA', area: 'Windows Server', lab: 'لابات Windows Server: Active Directory وإعداد النطاق وDHCP وسياسات المجموعة (Group Policy).' },
     { id: 'rh', name: 'Red Hat Linux Admin', area: 'Linux', lab: 'تدريب عملي على مهارات RHCSA في إدارة أنظمة Red Hat Linux.' },
     { id: 'nse4', name: 'FortiGate NSE4', area: 'الأمن', lab: 'بنيت لابات جدار الحماية FortiGate وهيّأتها على بيئة VMware.' },
-    { id: 'az', name: 'Azure Fundamentals', area: 'السحابة', lab: 'تفاصيل اللاب قريبًا.' },
+    { id: 'az', name: 'Azure Fundamentals', area: 'السحابة', lab: '' },
     { id: 'cyber', name: 'Cybersecurity', area: 'الأمن', lab: 'أساسيات أمن الشبكات.' },
   ],
   labsSide: [
