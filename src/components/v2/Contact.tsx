@@ -1,4 +1,6 @@
 import React, { useState } from 'react'
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
+import { SiGmail } from 'react-icons/si'
 import { useI18n } from '../../i18n'
 import { siteCopy, links } from '../../content/site'
 import { WEB3FORMS_KEY } from '../../constants/metadata'
@@ -52,9 +54,9 @@ export function Contact() {
         </h2>
         <p className="m-0 max-w-[560px] text-[15px] text-[#bdb9b2]">{c.roles}</p>
         <div className="flex flex-wrap justify-center gap-2.5">
-          <a href={`mailto:${links.email}`} className="roll rounded-full bg-[#f6f5f2] px-[22px] py-[13px] font-semibold text-[#111] no-underline"><Roll>{c.email}</Roll></a>
-          <a href={links.linkedin} target="_blank" rel="noreferrer" className="roll rounded-full border border-[#55524d] px-[22px] py-[13px] text-[#f6f5f2] no-underline"><Roll>LinkedIn</Roll></a>
-          <a href={links.github} target="_blank" rel="noreferrer" className="roll rounded-full border border-[#55524d] px-[22px] py-[13px] text-[#f6f5f2] no-underline"><Roll>GitHub</Roll></a>
+          <a href={`mailto:${links.email}`} className="roll inline-flex items-center gap-2.5 rounded-full bg-[#f6f5f2] px-[22px] py-[13px] font-semibold text-[#111] no-underline"><SiGmail aria-hidden="true" className="h-[18px] w-[18px] flex-none text-[#EA4335]" /><Roll>{c.email}</Roll></a>
+          <a href={links.linkedin} target="_blank" rel="noreferrer" className="roll inline-flex items-center gap-2.5 rounded-full border border-[#55524d] px-[22px] py-[13px] text-[#f6f5f2] no-underline hover:border-[#0A66C2]"><span aria-hidden="true" className="flex h-[18px] w-[18px] flex-none items-center justify-center rounded-[4px] bg-[#0A66C2]"><FaLinkedinIn className="h-3 w-3 text-white" /></span><Roll>LinkedIn</Roll></a>
+          <a href={links.github} target="_blank" rel="noreferrer" className="roll inline-flex items-center gap-2.5 rounded-full border border-[#55524d] px-[22px] py-[13px] text-[#f6f5f2] no-underline hover:border-[#f6f5f2]"><FaGithub aria-hidden="true" className="h-[18px] w-[18px] flex-none text-[#f6f5f2]" /><Roll>GitHub</Roll></a>
         </div>
 
         <form onSubmit={submit} className="mt-4 grid w-full max-w-[560px] gap-3 text-start">

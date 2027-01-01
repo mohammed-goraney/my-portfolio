@@ -242,7 +242,7 @@ const en: SiteCopy = {
     title: 'Need a network that stays up?',
     sub: "Let's talk.",
     roles: 'Open to junior Network, NOC and Cloud Support roles in Saudi Arabia.',
-    email: 'Email me →',
+    email: 'Email me',
     form: {
       name: 'Your name',
       email: 'Your email',
