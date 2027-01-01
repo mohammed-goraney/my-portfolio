@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../../i18n'
 import { siteCopy, links, type CaseStudy } from '../../content/site'
 import { Reveal, Roll, SectionHead, useReducedMotion } from './ui'
+import { Lightbox, type LightboxItem } from './Lightbox'
 
 function CaseStudyPanel({ data, id }: { data: CaseStudy; id: string }) {
   const { locale } = useI18n()
@@ -69,6 +70,7 @@ function CampusLab() {
   const { locale } = useI18n()
   const c = siteCopy[locale].labs.campus
   const [down, setDown] = useState(false)
+  const [topo, setTopo] = useState<LightboxItem | null>(null)
   const active: NodeName = down ? 'DIST 2' : 'DIST 1'
 
   return (
@@ -118,6 +120,19 @@ function CampusLab() {
         </span>
       </div>
       <p className="m-0 text-sm leading-relaxed text-[#55524d]">{c.body}</p>
+      <button
+        type="button"
+        onClick={() => setTopo({ image: '/images/projects/campus-topology.webp', title: c.name, subtitle: c.topoMeta })}
+        className="group flex items-center gap-3.5 rounded-2xl border border-[#e4e2dd] bg-[#faf9f7] p-2.5 pe-4 text-start transition-colors hover:border-[#c9975e]"
+      >
+        <img src="/images/projects/campus-topology.webp" alt="" width={120} height={80} loading="lazy" className="h-[68px] w-[102px] flex-none rounded-xl border border-[#eeece8] bg-white object-cover" />
+        <span className="flex min-w-0 flex-col gap-0.5">
+          <span className="text-sm font-semibold text-[#111]">{c.topo}</span>
+          <span className="mono text-[11px] text-[#6b6862]">{c.topoMeta}</span>
+        </span>
+        <span aria-hidden="true" className="ms-auto text-lg text-[#c9975e] transition-transform group-hover:translate-x-0.5 rtl:rotate-180">→</span>
+      </button>
+      <Lightbox item={topo} onClose={() => setTopo(null)} closeLabel={siteCopy[locale].certsSection.close} />
       <CaseStudyPanel data={siteCopy[locale].cases.campus} id="case-campus" />
       <a href={links.campusRepo} target="_blank" rel="noreferrer" className="text-sm font-semibold text-[#111]">GitHub →</a>
     </article>

@@ -73,6 +73,8 @@ export interface SiteCopy {
       name: string
       fail: string
       restore: string
+      topo: string
+      topoMeta: string
       ok: string
       failed: string
       body: string
@@ -175,6 +177,8 @@ const en: SiteCopy = {
       name: 'Goraney Technologies campus',
       fail: 'Fail DIST 1',
       restore: 'Restore DIST 1',
+      topo: 'See the full EVE-NG topology',
+      topoMeta: '10 devices with their real interface names',
       ok: 'All links up. DIST 1 is the active gateway.',
       failed: 'HSRP failover: DIST 2 is the gateway now. Users stay online.',
       body: 'Three tiers, LACP between the cores, HSRP on distribution, dual uplinks from every access switch. 7 VLANs on OSPF Area 0.',
@@ -332,6 +336,8 @@ const ar: SiteCopy = {
       name: 'شبكة Goraney Technologies',
       fail: 'عطّل DIST 1',
       restore: 'أعد تشغيل DIST 1',
+      topo: 'اعرض مخطط الشبكة الكامل في EVE-NG',
+      topoMeta: '10 أجهزة بأسماء منافذها الحقيقية',
       ok: 'كل الوصلات تعمل، وDIST 1 هو البوابة النشطة.',
       failed: 'انتقلت البوابة تلقائيًا إلى DIST 2 عبر HSRP، وبقي المستخدمون متصلين.',
       body: 'ثلاث طبقات، وLACP بين المحوّلين الرئيسيين، وHSRP على طبقة التوزيع، ووصلتان من كل محوّل وصول. 7 شبكات VLAN على OSPF Area 0.',
